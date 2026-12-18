@@ -108,10 +108,9 @@ function recibo(codigo) {
     $('ajuda').open = false;
     $('ajuda').hidden = false;
   } else {
-    $('done').textContent = 'Simulação concluída.';
     $('notice').hidden = false;
   }
-  $('done').focus({preventScroll:true});
+  $(autorizado ? 'open' : 'notice').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
 
