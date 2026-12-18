@@ -123,22 +123,17 @@
   for (const evento of ['timeupdate','pause','ended']) video.addEventListener(evento,progresso);
 
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') { desativar(); return; }
-  function mostrar(escolher) {
-    el('permissao').hidden = !escolher;
-    el('ajustar').hidden = escolher;
-  }
-  function escolher(aceita) {
+  // O contador do site funciona sozinho. O Google é opcional, dentro de Privacidade.
+  const opcao = el('cookiesGoogle');
+  if (!opcao) return;
+  opcao.addEventListener('change', () => {
+    const aceita = opcao.checked;
     try { localStorage.setItem(chave,JSON.stringify({aceita,ate:Date.now()+duracao*1000})); } catch {}
-    mostrar(false);
     if (aceita) habilitar(); else desativar();
-  }
-  el('permitir').onclick = () => escolher(true);
-  el('recusar').onclick = () => escolher(false);
-  el('ajustar').onclick = () => { mostrar(true); el('recusar').focus({preventScroll:true}); };
+  });
   let salvo;
   try { salvo=JSON.parse(localStorage.getItem(chave)); } catch {}
-  const valido = salvo?.ate > Date.now() && typeof salvo.aceita === 'boolean';
-  el('preferencias').hidden = false;
-  mostrar(!valido);
-  if (valido && salvo.aceita) habilitar(); else desativar();
+  opcao.checked = salvo?.ate > Date.now() && salvo.aceita === true;
+  el('opcaoGoogle').hidden = false;
+  if (opcao.checked) habilitar(); else desativar();
 })();

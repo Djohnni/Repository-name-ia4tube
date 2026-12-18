@@ -13,10 +13,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: https://www.googletagmanager.com; img-src 'self' file: blob: https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' file:; connect-src 'self' https://api.omascote.com.br https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Vídeo de Natal para empresas | iA4tube</title>
   <link rel="canonical" href="https://ia4tube.com/natal/">
-  <link rel="stylesheet" href="natal.css?v=10">
+  <link rel="stylesheet" href="natal.css?v=11">
   <script src="natal.js?v=9" defer></script>
   <script src="contagem.js?v=1" defer></script>
-  <script src="estatisticas.js?v=1" defer></script>
+  <script src="estatisticas.js?v=2" defer></script>
 </head>
 <body>
   <div id="test" hidden>Simulação local · nenhum pedido será enviado</div>
@@ -73,17 +73,14 @@
       </div>
     </section>
   </main>
-  <aside id="preferencias" aria-label="Estatísticas de visitas" hidden>
-    <div id="permissao" hidden>
-      <p>Permitir cookies do Google Analytics para medir visitas e pedidos?</p>
-      <div><button type="button" id="recusar">Recusar</button><button type="button" id="permitir">Permitir</button></div>
-    </div>
-    <button type="button" id="ajustar" class="link" hidden>Cookies de estatísticas</button>
-  </aside>
   <footer>
     <details class="privacidade">
       <summary>Privacidade</summary>
-      <p>Somamos por dia os acessos, as reproduções do vídeo, as novas logos recebidas e os cliques no WhatsApp. Esse contador não usa cookies nem identifica visitantes. Os cookies do Google Analytics são opcionais.</p>
+      <p>Somamos os acessos, as reproduções do vídeo, as novas logos recebidas e os cliques no WhatsApp por dia, sem cookies e sem identificar visitantes.</p>
+      <label id="opcaoGoogle" hidden>
+        <input type="checkbox" id="cookiesGoogle" autocomplete="off">
+        Usar cookies do Google Analytics para medir visitas e pedidos (opcional)
+      </label>
       <a href="https://ia4tube.com/politica-de-privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade</a>
     </details>
     <div class="brand">

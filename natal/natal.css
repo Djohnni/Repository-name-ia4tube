@@ -11,7 +11,7 @@ p,h1{margin:0}
 main,footer{width:min(91%,520px);margin-inline:auto}
 main{margin-block:auto;display:flex;flex-direction:column;gap:16px;padding:18px 0}
 #receipt{text-align:center}
-body.finalizado .art,body.finalizado footer,body.finalizado #preferencias{display:none}
+body.finalizado .art,body.finalizado footer{display:none}
 .art{
   position:relative;isolation:isolate;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
@@ -63,14 +63,8 @@ footer > a:last-child{justify-self:end;text-align:right}
 .privacidade[open]{grid-column:1/-1}
 .privacidade[open] ~ .brand{grid-column:2}
 .brand{display:flex;align-items:center;gap:6px;color:var(--pine);font-size:16px;font-weight:700;letter-spacing:-.6px}
-#preferencias{width:min(91%,520px);margin-inline:auto;text-align:center;font-size:13px;line-height:1.3;color:var(--muted)}
-#permissao{display:flex;gap:12px;align-items:center;text-align:left;padding:9px 0;border-top:1px solid var(--line)}
-#permissao div{display:flex;gap:6px}
-#permissao button{background:#fffdf7;color:var(--pine);border:1px solid #93a89a;border-radius:9px;min-height:42px;padding:6px 10px;font-weight:600}
-#permissao button:hover{background:#e5f0e6}
-#ajustar{font-size:13px;padding:6px 12px;min-height:36px}
-body:has(#permissao:not([hidden])) video{height:clamp(166px,min(54svh,100svh - 403px,124vw),620px)}
-@media(max-width:380px){#permissao{font-size:12px;gap:7px}#permissao button{padding-inline:7px}}
+#opcaoGoogle{display:flex;align-items:center;gap:9px;min-height:44px;padding-top:8px;cursor:pointer}
+#cookiesGoogle{flex:none;width:18px;height:18px;accent-color:var(--pine);margin:0}
 @media(max-width:720px){
   .logo{min-height:72px;gap:10px;padding:11px}
   .logo small{font-size:12px}
