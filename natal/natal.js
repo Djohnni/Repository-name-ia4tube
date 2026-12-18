@@ -15,6 +15,11 @@ const codigoValido = codigo => typeof codigo === 'string' && /^NT-[A-F0-9]{10}$/
 const formatos = $('filename').textContent;
 let enviando = false, lendo = false, logo, urlFoto, leitura = 0, ultimoEnvio;
 
+// A medição é opcional e nunca recebe o arquivo, o código ou o erro do servidor.
+function etapa(nome) {
+  document.dispatchEvent(new Event('natal:' + nome));
+}
+
 function salvar(obj) {
   ultimoEnvio = obj;
   try {
@@ -57,8 +62,12 @@ async function selecionar(arquivos) {
   const unica = arquivos.length === 1;
   limparSelecao();
   const id = leitura;
-  if (!unica) return aviso('Escolha somente uma logo.');
+  if (!unica) {
+    etapa('erro_logo');
+    return aviso('Escolha somente uma logo.');
+  }
   if (!Object.hasOwn(formato, arquivo.type) || !arquivo.size || arquivo.size > 8388608) {
+    etapa('erro_logo');
     return aviso('Escolha uma imagem JPG, PNG ou WebP de até 8 MB.');
   }
   lendo = true;
@@ -77,8 +86,12 @@ async function selecionar(arquivos) {
     $('pic').hidden = true;
     $('filename').textContent = arquivo.name;
     $('choose').textContent = 'Trocar logo';
+    etapa('02_logo_escolhida');
   } catch {
-    if (id === leitura) aviso('Não foi possível abrir a imagem. Use uma logo de até 20 megapixels.');
+    if (id === leitura) {
+      etapa('erro_logo');
+      aviso('Não foi possível abrir a imagem. Use uma logo de até 20 megapixels.');
+    }
   } finally {
     if (tmp !== urlFoto) URL.revokeObjectURL(tmp);
     if (id === leitura) { lendo = false; situacao(); }
@@ -155,6 +168,7 @@ async function enviarPedido(body) {
     }
     // A própria API já aguarda a vez. Só reenviar quando ela pedir uma nova tentativa.
     if (r.status !== 503 || result?.code !== 'NATAL_FILA') return {r, result};
+    if (!tentativa) etapa('aguardou_fila');
     const segundos = Math.min(30, Math.max(1, Number(result.retryAfter) || 3));
     const espera = segundos * 1000 + Math.random() * 750;
     if (tentativa >= 10 || Date.now() + espera > limite) return {r, result};
@@ -170,6 +184,7 @@ async function registrarLogo(arquivo) {
   body.set('logo', arquivo, 'logo.' + formato[arquivo.type]);
   const {r,result} = await enviarPedido(body);
   if (!r.ok || result?.ok !== true || !codigoValido(result.codigo)) {
+    etapa('erro_envio');
     aviso((typeof result?.error === 'string' && result.error.slice(0,165)) ||
       'Não foi possível confirmar o pedido. Tente de novo com a mesma logo.');
     return null;
@@ -183,6 +198,7 @@ form.onsubmit = async e => {
   if (enviando || enviar.disabled || $('order').hidden) return;
   aviso('');
   if (!logo) {
+    etapa('sem_logo');
     aviso('Escolha a logo da empresa antes de enviar.');
     $('file').focus();
     return;
@@ -191,9 +207,14 @@ form.onsubmit = async e => {
   enviando = true;
   situacao();
   try {
+    etapa('03_envio_iniciado');
     const codigo = await registrarLogo(logo);
-    if (codigo) recibo(codigo);
+    if (codigo) {
+      recibo(codigo);
+      etapa('04_logo_recebida');
+    }
   } catch {
+    etapa('erro_rede');
     aviso('Não conseguimos confirmar o envio. Confira a conexão e tente de novo com a mesma logo.');
   } finally {
     enviando = false;

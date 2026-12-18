@@ -10,11 +10,12 @@
   <meta property="og:title" content="Natal com sua marca">
   <meta property="og:image" content="https://ia4tube.com/natal/capa.jpg">
   <meta property="og:url" content="https://ia4tube.com/natal/">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: blob:; media-src 'self' file:; connect-src 'self' https://api.omascote.com.br; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: https://www.googletagmanager.com; img-src 'self' file: blob: https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' file:; connect-src 'self' https://api.omascote.com.br https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Vídeo de Natal para empresas | iA4tube</title>
   <link rel="canonical" href="https://ia4tube.com/natal/">
-  <link rel="stylesheet" href="natal.css?v=8">
-  <script src="natal.js?v=8" defer></script>
+  <link rel="stylesheet" href="natal.css?v=9">
+  <script src="natal.js?v=9" defer></script>
+  <script src="estatisticas.js?v=1" defer></script>
 </head>
 <body>
   <div id="test" hidden>Simulação local · nenhum pedido será enviado</div>
@@ -71,6 +72,13 @@
       </div>
     </section>
   </main>
+  <aside id="preferencias" aria-label="Estatísticas de visitas" hidden>
+    <div id="permissao" hidden>
+      <p>Permitir cookies do Google Analytics para medir visitas e pedidos?</p>
+      <div><button type="button" id="recusar">Recusar</button><button type="button" id="permitir">Permitir</button></div>
+    </div>
+    <button type="button" id="ajustar" class="link" hidden>Cookies de estatísticas</button>
+  </aside>
   <footer>
     <a href="https://ia4tube.com/politica-de-privacidade/" target="_blank" rel="noopener noreferrer">Privacidade</a>
     <div class="brand">
